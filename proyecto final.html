@@ -1,0 +1,1194 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SolarSmart Home – Energía Solar y ODS 7</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-main: #050816;
+      --bg-alt: #0b1020;
+      --bg-card: #111827;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-strong: #22d3ee;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --danger: #f97373;
+      --success: #4ade80;
+      --warning: #facc15;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.55);
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0b1220 0, #020617 45%, #020617 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--accent-strong);
+    }
+
+    /* Layout básico */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.92), rgba(2, 6, 23, 0.75), transparent);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.65rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 650;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .nav-logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0%, #38bdf8, #1e293b 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.55);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      background: transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-strong);
+      border-color: rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.7rem 1.2rem 3rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-strong);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2rem, 3vw, 2.4rem);
+      margin: 0 0 0.6rem;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(to right, #38bdf8, #22c55e, #facc15);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 34rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.95));
+    }
+
+    .hero-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-kpi-box {
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.95));
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-kpi-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--accent-strong);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: calc(var(--radius-lg) + 4px);
+      padding: 1rem;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.45), #020617 60%);
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .hero-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+
+    .hero-gradient-orbit {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.45), transparent 58%),
+        radial-gradient(circle at 100% 0, rgba(34, 197, 94, 0.4), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(244, 244, 245, 0.1), transparent 60%);
+      opacity: 0.23;
+      pointer-events: none;
+    }
+
+    .hero-metrics {
+      position: relative;
+      margin-top: 0.7rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    .hero-metric-pill {
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-metric-pill span.label {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-metric-pill span.value {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    /* Bloques generales */
+    .card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 0 0, rgba(15, 118, 110, 0.12), #020617 55%);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 1.2rem 1.1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      font-size: 1.2rem;
+    }
+
+    .card h3 {
+      margin-top: 1rem;
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin: 0 0 0.5rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    ul {
+      margin: 0.25rem 0 0.6rem 1.1rem;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    li + li {
+      margin-top: 0.18rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-muted);
+    }
+    .badge.green {
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.18);
+    }
+
+    .notice {
+      margin-top: 0.5rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.8rem;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+
+    .notice strong {
+      color: var(--accent-strong);
+    }
+
+    /* Tablas sencillas */
+    .simple-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+    }
+
+    .simple-table th,
+    .simple-table td {
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 0.35rem 0.45rem;
+      text-align: left;
+    }
+
+    .simple-table th {
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .simple-table tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.78);
+    }
+
+    /* Conclusión */
+    .conclusion-box {
+      border-radius: calc(var(--radius-lg) + 2px);
+      padding: 1rem;
+      border: 1px solid rgba(248, 250, 252, 0.32);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), #020617 60%);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .conclusion-box h2 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+    }
+
+    .conclusion-box p {
+      font-size: 0.9rem;
+    }
+
+    .ods-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .ods-tag {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .ods-tag.main {
+      border-color: rgba(34, 197, 94, 0.8);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(30, 64, 175, 0.7);
+      padding: 1.3rem 1.2rem 2rem;
+      background: radial-gradient(circle at 50% 0, rgba(37, 99, 235, 0.25), #020617 55%);
+      margin-top: 1rem;
+    }
+
+    footer p {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      main {
+        padding-inline: 1rem;
+      }
+      .hero-kpis {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navegación -->
+ <header>
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-badge">☀️</div>
+      <span>SolarSmart Home</span>
+    </div>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#investigacion">Investigación</a>
+      <a href="#propuesta">Propuesta</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+</header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="eyebrow">Proyecto académico · Energía solar en México · ODS 7</div>
+    <h1>
+      El impacto de la transición hacia la energía solar en México y la propuesta
+      <span class="hero-highlight">SolarSmart Home</span>
+    </h1>
+    <!-- SLOGAN NUEVO -->
+    <p class="muted" style="font-style: italic; margin-top: 0.1rem;">
+      «La investigación como energía del cambio».
+    </p>
+
+    <p class="hero-subtitle">
+      Este proyecto integra una investigación sobre la transición hacia la energía solar en México
+      con una propuesta de innovación digital basada en IoT para hogares: <strong>SolarSmart Home</strong>,
+      alineada con el <strong>Objetivo de Desarrollo Sostenible 7</strong>.
+    </p>
+    <div class="hero-tags">
+      <span class="pill">Energía solar</span>
+      <span class="pill">Transición energética</span>
+      <span class="pill">México</span>
+      <span class="pill">IoT</span>
+      <span class="pill">ODS 7</span>
+    </div>
+    <div class="hero-kpis">
+      <div class="hero-kpi-box">
+        <strong>30–50 %</strong>
+        Ahorro estimado en el consumo de energía de la red en hogares con gestión inteligente.
+      </div>
+      <div class="hero-kpi-box">
+        <strong>ODS 7</strong>
+        Contribución directa a las metas 7.2 (energías renovables) y 7.3 (eficiencia energética).
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-gradient-orbit"></div>
+      <h3>¿Qué es SolarSmart Home?</h3>
+      <p>
+        Es un sistema doméstico inteligente que monitorea la producción, el almacenamiento y el consumo de
+        energía solar en tiempo real, optimizando su uso mediante sensores, IoT y una app móvil.
+      </p>
+      <div class="hero-metrics">
+        <div class="hero-metric-pill">
+          <span class="label">Tipo de innovación</span>
+          <span class="value">Tecnológica · Ambiental · Digital</span>
+        </div>
+        <div class="hero-metric-pill">
+          <span class="label">Enfoque principal</span>
+          <span class="value">Hogares con paneles solares</span>
+        </div>
+        <div class="hero-metric-pill">
+          <span class="label">Tecnologías</span>
+          <span class="value">Sensores, microcontrolador, app</span>
+        </div>
+        <div class="hero-metric-pill">
+          <span class="label">ODS relacionado</span>
+          <span class="value">ODS 7 y relacionados</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEN REPRESENTATIVA DEL TEMA -->
+    <div style="
+  margin-top: 1rem;
+  max-width: 380px;     /* 🔥 AQUÍ DEFINIMOS EL TAMAÑO */
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(148,163,184,0.45);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+  margin-left: auto; 
+  margin-right: auto;   /* 🔥 CENTRA LA IMAGEN */
+">
+  <img
+    src="https://images.pexels.com/photos/9875441/pexels-photo-9875441.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    alt="Paneles solares en una instalación moderna"
+    style="
+      display: block;
+      width: 100%;
+      height: auto;       /* 🔥 Mantiene proporción correcta */
+      object-fit: cover;
+    "
+  >
+</div>
+
+  </div>
+</section>
+<section id="resumen-general">
+  <div class="card">
+    <div class="eyebrow">Resumen general del proyecto</div>
+    <h2>¿Qué problema aborda y qué solución propone?</h2>
+    <p>
+      El proyecto aborda el reto de la <strong>transición energética en México</strong>, donde, a pesar del enorme
+      potencial solar, persisten una alta dependencia de combustibles fósiles, costos iniciales elevados y barreras
+      regulatorias y tecnológicas que dificultan el aprovechamiento pleno de la energía renovable.
+    </p>
+    <p>
+      Como respuesta, se propone <strong>SolarSmart Home</strong>, un sistema digital inteligente que gestiona la energía
+      solar en los hogares mediante sensores, un microcontrolador y una aplicación móvil. El sistema monitorea la
+      generación, el consumo y el almacenamiento de energía, optimizando el uso de los paneles solares y reduciendo la
+      dependencia de la red eléctrica.
+    </p>
+    <p>
+      Este proyecto es importante porque <strong>conecta la investigación académica con una solución tecnológica concreta</strong>,
+      alineada con el <strong>ODS 7</strong>, que permite ahorrar energía, disminuir emisiones de CO₂, impulsar empleos verdes
+      y acercar la transición energética a la vida cotidiana de las personas.
+    </p>
+  </div>
+</section>
+
+    <!-- Investigación base -->
+    
+<section id="investigacion">
+  <div class="card">
+    <div class="eyebrow">Investigación</div>
+    <h2>El impacto de la transición hacia la energía solar en México</h2>
+
+    <!-- OBJETIVOS -->
+    <h3>Objetivo general</h3>
+    <p>
+      Analizar el impacto económico de la transición hacia la energía solar en México, identificando las principales
+      oportunidades y desafíos que enfrenta el país en este proceso.
+    </p>
+
+    <h3>Objetivos específicos</h3>
+    <ul>
+      <li>Examinar el potencial de la energía solar en México y su grado actual de aprovechamiento.</li>
+      <li>
+        Evaluar los beneficios económicos de la adopción de energía solar en términos de reducción de costos,
+        creación de empleos e inversión.
+      </li>
+      <li>
+        Identificar los principales obstáculos financieros, regulatorios y tecnológicos que limitan la expansión de la
+        energía solar.
+      </li>
+    </ul>
+
+    <!-- PALABRAS CLAVE -->
+    <h3>Palabras clave</h3>
+    <div class="badge-row">
+      <span class="badge">Solar energy</span>
+      <span class="badge">Transition</span>
+      <span class="badge">Mexico</span>
+    </div>
+
+    <!-- INTRODUCCIÓN -->
+    <h3>Introducción</h3>
+    <p>
+      La transición hacia la energía solar en México representa un proceso con amplias repercusiones económicas,
+      sociales y ambientales. Su impacto económico se manifiesta principalmente en la diversificación de la matriz
+      energética y en la disminución progresiva de la dependencia nacional de los combustibles fósiles. La incorporación de
+      sistemas solares reduce los costos de generación eléctrica, promueve la estabilidad de precios a largo plazo y
+      fortalece la competitividad del país en sectores estratégicos.
+    </p>
+
+    <!-- CONTEXTO DEL PROBLEMA -->
+    <h3>Contexto del problema (local y global)</h3>
+    <p>
+      A nivel nacional, la energía solar abre la puerta a la creación de nuevos nichos productivos vinculados con la
+      manufactura, instalación y mantenimiento de paneles fotovoltaicos, contribuyendo a la generación de empleos verdes y
+      al desarrollo regional sostenible. A nivel global, la transición energética responde a la necesidad de mitigar el
+      cambio climático, reducir emisiones y avanzar hacia economías bajas en carbono.
+    </p>
+    <p>
+      Las oportunidades que ofrece la energía solar en el contexto mexicano son amplias y de alto valor estratégico.
+      En primer lugar, permite reducir los costos energéticos en los sectores residencial, industrial y gubernamental,
+      aprovechando un recurso natural abundante y gratuito. Asimismo, fomenta la atracción de inversión nacional y
+      extranjera en infraestructura renovable, desarrollo tecnológico, fabricación de equipos y almacenamiento
+      energético.
+    </p>
+
+    <!-- RELACIÓN CON EL ODS 7 -->
+    <h3>Relación con metas específicas del ODS 7</h3>
+    <p>
+      La transición hacia la energía solar en México se vincula directamente con la meta <strong>7.2</strong> del ODS 7,
+      al incrementar la proporción de energías renovables en la matriz energética, y con la meta <strong>7.3</strong>, al
+      mejorar la eficiencia energética mediante tecnologías más limpias y sistemas de gestión inteligentes. El desarrollo de
+      proyectos solares a nivel residencial, industrial y gubernamental es clave para avanzar hacia un modelo energético
+      más sostenible, asequible y moderno.
+    </p>
+
+    <!-- DESAFÍOS / PROBLEMA -->
+    <h3>Desafíos y barreras identificadas</h3>
+    <p>
+      El proceso de transición enfrenta diversos desafíos de carácter económico, regulatorio y financiero. Los costos
+      iniciales de instalación continúan siendo elevados, lo que limita el acceso de muchos hogares y pequeñas empresas a
+      tecnologías solares. La falta de esquemas de financiamiento accesibles y de incentivos fiscales sostenidos también
+      representa un obstáculo para la expansión del sector.
+    </p>
+    <p>
+      En el ámbito normativo, la inestabilidad de las políticas energéticas y la centralización del mercado eléctrico
+      dificultan la participación privada y la planificación a largo plazo. A ello se suman retos tecnológicos, como la
+      escasa infraestructura de almacenamiento y la necesidad de modernizar las redes de distribución para garantizar la
+      integración eficiente de fuentes renovables intermitentes.
+    </p>
+
+    <!-- DATOS E INDICADORES -->
+    <h3>Datos e indicadores</h3>
+    <p>
+      Las condiciones geográficas de México ofrecen un potencial excepcional para el aprovechamiento de la energía
+      solar. Las zonas del noroeste y norte-centro del país, particularmente los estados de Sonora, Chihuahua, Baja
+      California, Durango y Zacatecas, registran niveles de irradiación solar superiores a 6 kWh/m² diarios, lo que las
+      convierte en regiones ideales para el desarrollo de parques fotovoltaicos de gran escala. Asimismo, el altiplano de
+      San Luis Potosí y Guanajuato presenta condiciones adecuadas para proyectos híbridos o distribuidos. En contraste, las
+      regiones del sur y sureste, como Chiapas o Tabasco, por su mayor nubosidad, resultan más aptas para la implementación
+      de sistemas solares térmicos o de baja potencia.
+    </p>
+
+    <table class="simple-table">
+      <thead>
+        <tr>
+          <th>Región / Estado</th>
+          <th>Tipo de recurso solar</th>
+          <th>Potencial indicado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sonora, Chihuahua, Baja California, Durango, Zacatecas</td>
+          <td>Alta irradiación solar</td>
+          <td>&gt; 6 kWh/m² diarios · ideal para parques fotovoltaicos</td>
+        </tr>
+        <tr>
+          <td>San Luis Potosí, Guanajuato</td>
+          <td>Potencial mixto</td>
+          <td>Adecuado para proyectos híbridos o distribuidos</td>
+        </tr>
+        <tr>
+          <td>Chiapas, Tabasco</td>
+          <td>Mayor nubosidad</td>
+          <td>Más aptos para sistemas solares térmicos o de baja potencia</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- CONCLUSIÓN DE LA INVESTIGACIÓN -->
+    <h3>Conclusión del tema de investigación</h3>
+    <p>
+      En conjunto, estos hallazgos evidencian que México cuenta con un potencial solar sobresaliente, pero su
+      aprovechamiento pleno requiere la consolidación de políticas públicas estables, incentivos financieros adecuados y
+      cooperación entre sectores público, privado y académico. Fortalecer la infraestructura energética y promover la
+      adopción de tecnologías solares permitirá avanzar hacia un modelo energético más sostenible, competitivo e inclusivo,
+      en concordancia con los objetivos del desarrollo sostenible establecidos en la Agenda 2030.
+    </p>
+
+    <!-- CÓMO CITAR EL TRABAJO -->
+    <h3>¿Cómo citar este trabajo? (formato APA)</h3>
+    <p class="muted">
+      Equipo SolarSmart Home. (2025). <em>El impacto de la transición hacia la energía solar en México y la propuesta de
+      innovación digital SolarSmart Home</em>. Proyecto académico no publicado.
+    </p>
+
+    <!-- FUENTES -->
+    <h3>Fuentes de información (orden alfabético)</h3>
+    <p class="muted">
+      A continuación se listan algunas de las principales fuentes de información utilizadas para el desarrollo de la
+      investigación:
+    </p>
+    <ol class="muted" style="font-size: 0.85rem; padding-left: 1.2rem;">
+      <li>
+        Andrade-Arias, A. S., Kabir, G., Mirmohammadsadeghi, M., Gunasekaran, A., &amp; Elizondo-Noriega, A. (2025).
+        Exploring public perspectives on solar energy adoption in Mexico. <em>Renewable &amp; Sustainable Energy Reviews, 212</em>, N.PAG.
+        https://doi-org.udlap.idm.oclc.org/10.1016/j.rser.2025.115410
+      </li>
+      <li>
+        Aragón, F. (2023). <em>Hacia una transición energética justa y sostenible en México</em>. Iniciativa Climática de México.
+        https://www.iniciativaclimatica.org/transicion-energetica-justa-en-mexico/
+      </li>
+      <li>
+        Arenas Aquino, A. R., Matsumoto Kuwabara, Y., &amp; Kleiche-Dray, M. (2017). Energía solar y marginación.
+        https://doi.org/10.20937/RICA.2017.33.03.08
+      </li>
+      <li>
+        Estrada Gasca, C. A. (2013). Transición energética, energías renovables y energía solar de potencia.
+        <em>Revista Mexicana de Física, 59</em>(2), 75–84. https://www.redalyc.org/articulo.oa?id=57030971010
+      </li>
+      <li>
+        García Clavel, E. R., Stringer, T., Sacramento Rivero, J. C., &amp; Burelo, M. (2024). Subnational perspectives.
+        https://doi-org.udlap.idm.oclc.org/10.1016/j.jup.2024.101801
+      </li>
+      <li>
+        Icaza-Alvarez, D., Galan-Hernandez, N. D., Orozco-Guillen, E. E., &amp; Jurado, F. (2023). Smart Energy Planning.
+        https://doi-org.udlap.idm.oclc.org/10.3390/en16207121
+      </li>
+      <li>
+        Limón Portillo, A. (2017, junio 2). <em>Energía solar en México</em>. https://ciep.mx/energia-solar-en-mexico-su-potencial-y-aprovechamiento/
+      </li>
+      <li>
+        Méndez Díaz, J. F. (2025, 8 de septiembre). <em>La energía solar como parte fundamental</em>. https://upress.mx/ciencia/15148-la-energia-solar-como-parte-fundamental-de-la-transicion-energetica-en-mexico-2
+      </li>
+      <li>
+        Mundo-Hernández, J., de Celis Alonso, B., Hernández-Álvarez, J., &amp; de Celis-Carrillo, B. (2014). An overview.
+        https://doi-org.udlap.idm.oclc.org/10.1016/j.rser.2013.12.029
+      </li>
+      <li>
+        Ortiz, D. (2025, 19 de marzo). <em>La transición hacia energías renovables</em>. https://www.mundoelectrico.com/la-transicion-hacia-energias-renovables-en-mexico-auge-de-la-energia-solar-en-este-2025
+      </li>
+      <li>
+        Petrarca, R. (2021). Energías limpias en México. <em>Revista de Ciencias Sociales y Económicas, 3</em>(1), 1–24.
+      </li>
+      <li>
+        Przychodzen, W., &amp; Przychodzen, J. (2020). Determinants of renewable energy production.
+        https://doi-org.udlap.idm.oclc.org/10.1016/j.energy.2019.116583
+      </li>
+      <li>
+        Serra, L. (2024, 28 de febrero). <em>Transición energética en México: ¿la oportunidad perdida?</em>
+        https://egobiernoytp.tec.mx/es/blog/transicion-energetica-en-mexico-la-oportunidad-perdida
+      </li>
+      <li>
+        Villicaña-Ortiz, E., Gutiérrez-Trashorras, A. J., Paredes-Sánchez, J. P., &amp; Xiberta-Bernat, J. (2015).
+        Solar energy potential. https://doi-org.udlap.idm.oclc.org/10.1016/j.renene.2015.03.068
+      </li>
+      <li>
+        Werlang, A., Cunha, G., Bastos, J., Serra, J., Barbosa, B., &amp; Barroso, L. (2021). Reliability Metrics.
+        https://doi-org.udlap.idm.oclc.org/10.3390/en14217428
+      </li>
+      <li>
+        Żywiołek, J., Wolniak, R., Grebski, W. W., Tiwari, S., Matuszewski, M., &amp; Koliński, A. (2025). Unlocking
+        renewable energy potential. https://doi-org.udlap.idm.oclc.org/10.1371/journal.pone.0320965
+      </li>
+    </ol>
+  </div>
+</section>
+
+    <!-- Propuesta de innovación -->
+    <section id="propuesta">
+  <div class="card">
+    <div class="eyebrow">Propuesta de innovación digital</div>
+    <h2>SolarSmart Home – Sistema doméstico inteligente de gestión solar</h2>
+
+    <div class="badge-row">
+      <span class="badge green">Innovación tecnológica</span>
+      <span class="badge green">Innovación ambiental</span>
+      <span class="badge">IoT · App móvil · Energía solar</span>
+    </div>
+
+    <!-- DESCRIPCIÓN DE LA SOLUCIÓN -->
+    <h3>Descripción de la solución</h3>
+    <p>
+      <strong>SolarSmart Home</strong> es un sistema doméstico inteligente que gestiona la energía solar en los hogares
+      mediante sensores, un microcontrolador y una aplicación móvil. Monitorea en tiempo real la producción de los paneles,
+      el consumo de los electrodomésticos y el estado de las baterías, para decidir cuándo conviene consumir, almacenar o
+      reducir cargas.
+    </p>
+    <p>
+      La solución está diseñada para <strong>hogares con paneles solares</strong>, pero puede adaptarse a pequeñas
+      empresas o comercios. Beneficia a familias que desean reducir su recibo de luz, disminuir su huella de carbono y
+      tener mayor control sobre su consumo energético.
+    </p>
+
+    <!-- TIPO DE INNOVACIÓN -->
+    <h3>Tipo de innovación</h3>
+    <ul>
+      <li><strong>Tecnológica:</strong> integra sensores, microcontroladores, comunicaciones y una app móvil.</li>
+      <li><strong>Ambiental:</strong> promueve el uso eficiente de energías renovables y reduce emisiones de CO₂.</li>
+      <li><strong>Social:</strong> empodera a los usuarios para entender y gestionar su consumo de energía.</li>
+      <li><strong>Educativa:</strong> ofrece datos e indicadores que sirven para aprender sobre energía y sostenibilidad.</li>
+    </ul>
+
+    <!-- TECNOLOGÍA UTILIZADA -->
+    <h3>Tecnologías y herramientas digitales utilizadas</h3>
+    <ul>
+      <li><strong>IoT (Internet of Things):</strong> sensores de potencia, irradiancia y baterías conectados en red.</li>
+      <li><strong>Microcontrolador:</strong> ESP32 o Raspberry Pi como cerebro de la gestión energética.</li>
+      <li><strong>Aplicación móvil:</strong> dashboard para Android/iOS con indicadores en tiempo real.</li>
+      <li><strong>Plataforma de datos:</strong> envío de información a servidor local o en la nube (API REST / MQTT).</li>
+      <li><strong>Energías limpias:</strong> integración directa con sistemas fotovoltaicos residenciales.</li>
+    </ul>
+
+    <!-- FUNCIONAMIENTO -->
+    <h3>¿Cómo funciona?</h3>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li>Los sensores miden la energía generada por los paneles y la energía consumida en los principales circuitos.</li>
+          <li>El microcontrolador procesa los datos y decide si prioriza el consumo, el almacenamiento o la reducción de cargas.</li>
+          <li>La app móvil muestra gráficos de producción, consumo, ahorros y porcentaje de uso de energía solar.</li>
+          <li>El usuario puede activar modos especiales como “ahorro” o “resiliencia” (en caso de apagones).</li>
+        </ul>
+      </div>
+      <div>
+        <table class="simple-table">
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Función principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sensores de potencia</td>
+              <td>Medir el consumo de electrodomésticos y circuitos clave.</td>
+            </tr>
+            <tr>
+              <td>Sensores de irradiancia</td>
+              <td>Estimar la producción posible según la luz solar disponible.</td>
+            </tr>
+            <tr>
+              <td>Microcontrolador</td>
+              <td>Tomar decisiones automáticas sobre qué hacer con la energía.</td>
+            </tr>
+            <tr>
+              <td>App móvil</td>
+              <td>Visualizar datos, ahorros e indicadores de desempeño.</td>
+            </tr>
+            <tr>
+              <td>Relés inteligentes</td>
+              <td>Encender o apagar cargas de forma automática o programada.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- IMPACTO ESPERADO -->
+    <h3>Impacto esperado en la comunidad</h3>
+    <ul>
+      <li>Reducción de <strong>30–50 %</strong> del consumo de energía proveniente de la red eléctrica.</li>
+      <li>Aumento de <strong>20–40 %</strong> en el aprovechamiento real de la energía generada por los paneles solares.</li>
+      <li>Disminución de emisiones de CO₂ asociadas al uso doméstico de energía.</li>
+      <li>Mayor educación energética y conciencia sobre el uso responsable de los recursos.</li>
+      <li>Impulso a empleos verdes y servicios técnicos relacionados con energías renovables e IoT.</li>
+    </ul>
+
+    <!-- SOSTENIBILIDAD Y VIABILIDAD -->
+    <h3>Sostenibilidad y viabilidad del proyecto</h3>
+    <p>
+      SolarSmart Home se basa en hardware accesible y software libre, lo que reduce costos y facilita su adopción.
+      La inversión inicial puede recuperarse a través de los ahorros en el recibo de luz en un periodo estimado de 12 a 18
+      meses, dependiendo del tamaño del sistema fotovoltaico y del patrón de consumo del hogar.
+    </p>
+    <p>
+      El proyecto es escalable porque puede implementarse primero en una vivienda piloto y luego replicarse en colonias,
+      fraccionamientos o programas municipales de transición energética. A largo plazo, podría integrarse con redes
+      inteligentes (smart grids) y esquemas de medición neta.
+    </p>
+
+    <!-- ENLACE O ARCHIVO DE LA PROPUESTA -->
+    <h3>Enlace o archivo de la propuesta de innovación digital</h3>
+    <p class="muted">
+      La documentación técnica detallada de la propuesta (diagramas, arquitectura del sistema, flujos de datos y
+      consideraciones de implementación) puede integrarse como un archivo PDF descargable o un repositorio en línea.
+    </p>
+    <p class="muted">
+      Ejemplo (placeholders que puedes sustituir):
+      <br>
+      <strong>Repositorio técnico:</strong> <a href="#">https://github.com/tu-equipo/solarsmart-home</a><br>
+      <strong>Documento PDF:</strong> <a href="#">Descargar propuesta completa (PDF)</a>
+    </p>
+  </div>
+</section>
+
+
+    <!-- Seguridad y ética -->
+    <section id="seguridad-etica">
+  <div class="two-col">
+    <!-- SEGURIDAD DIGITAL -->
+    <div class="card">
+      <div class="eyebrow">Ciberseguridad</div>
+      <h2>Medidas de seguridad digital de SolarSmart Home</h2>
+      <p class="muted">
+        La protección de datos, la confiabilidad del sistema y la privacidad del usuario son pilares fundamentales del
+        diseño de SolarSmart Home.
+      </p>
+      <ul>
+        <li><strong>Encriptación:</strong> datos cifrados (AES-256, HTTPS/TLS) en tránsito y en reposo.</li>
+        <li><strong>Autenticación segura:</strong> contraseñas robustas y posibilidad de verificación en dos pasos.</li>
+        <li>
+          <strong>Seguridad IoT:</strong> protocolos seguros (p. ej. MQTT + TLS), firmware actualizado y control de
+          accesos a dispositivos.
+        </li>
+        <li>
+          <strong>Prevención de ataques:</strong> firewall, monitoreo de intentos sospechosos y segmentación de la red
+          (dispositivos IoT en una subred separada).
+        </li>
+        <li>
+          <strong>Privacidad de datos:</strong> solo se recopila la información mínima necesaria; los datos pueden
+          anonimizarse y el usuario puede solicitar su eliminación.
+        </li>
+        <li><strong>Respaldos:</strong> copias de seguridad periódicas para evitar pérdida de información.</li>
+      </ul>
+
+      <h3>Uso de datos y cookies*</h3>
+      <p class="muted">
+        El sitio puede implementar cookies técnicas para recordar las preferencias de idioma, la sesión del usuario y
+        parámetros básicos de navegación. No se utilizarán cookies de terceros con fines publicitarios sin el
+        consentimiento explícito del usuario. Toda la información recopilada se usará únicamente con fines académicos y
+        de mejora del proyecto.
+      </p>
+    </div>
+
+    <!-- ÉTICA + LICENCIAS -->
+    <div class="card">
+      <div class="eyebrow">Ética y licencias</div>
+      <h2>Declaración de principios éticos</h2>
+      <p class="muted">
+        La propuesta se basa en el uso responsable de la tecnología, colocando en el centro al usuario, la sostenibilidad
+        y la transparencia.
+      </p>
+      <ul>
+        <li>
+          <strong>Transparencia:</strong> el usuario conoce qué datos se recopilan, con qué propósito y cómo se almacenan.
+        </li>
+        <li>
+          <strong>Privacidad:</strong> protección estricta de la información; no se comparte sin consentimiento del usuario.
+        </li>
+        <li>
+          <strong>Responsabilidad social:</strong> la tecnología se orienta a apoyar el ODS 7 y a mejorar la eficiencia
+          energética con impacto positivo en la comunidad.
+        </li>
+        <li>
+          <strong>Inclusión:</strong> se busca una plataforma accesible y fácil de usar para diferentes perfiles de usuarios.
+        </li>
+        <li>
+          <strong>Sustentabilidad:</strong> las decisiones de diseño fomentan el uso de energías limpias y la reducción de
+          emisiones.
+        </li>
+        <li>
+          <strong>Empoderamiento:</strong> la tecnología ayuda a entender y controlar mejor la energía, fomentando decisiones
+          informadas.
+        </li>
+      </ul>
+
+      <h3>Créditos y tipo de licencia</h3>
+      <p class="muted">
+        La imagen principal del sitio utiliza una fotografía de <strong>Pexels</strong> bajo una licencia libre para uso no
+        comercial:
+        <br>
+        Foto de paneles solares: <em>Pexels.com</em>.
+      </p>
+      <p class="muted">
+        Salvo que se indique lo contrario, el contenido textual de este sitio se encuentra bajo una licencia
+        <strong>Creative Commons Atribución-NoComercial (CC BY-NC)</strong>, lo que permite su uso y adaptación con fines
+        educativos, siempre que se cite adecuadamente a los autores y no se utilice con fines comerciales.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Conclusión -->
+   <!-- DIFUSIÓN Y COMUNICACIÓN -->
+<section id="difusion">
+  <div class="card">
+    <div class="eyebrow">Difusión y comunicación</div>
+    <h2>Estrategia de comunicación digital</h2>
+    <p>
+      Para dar a conocer la investigación y la propuesta de innovación digital <strong>SolarSmart Home</strong>, se
+      utilizarán principalmente medios digitales y redes sociales, con un lenguaje accesible y visual.
+    </p>
+    <p>
+      <strong>Estrategia principal:</strong> Se utilizarán la red social <strong>Instagram</strong> para dar a conocer
+      nuestra propuesta. A través de publicaciones, historias y reels se compartirán infografías, datos sobre el ODS 7,
+      beneficios de la energía solar y demostraciones del funcionamiento del sistema.
+    </p>
+
+    <h3>Elementos de difusión*</h3>
+    <ul>
+      <li>Infografías sobre la transición energética en México.</li>
+      <li>Imágenes del prototipo conceptual de SolarSmart Home.</li>
+      <li>Videos cortos explicando el impacto del proyecto en el ODS 7.</li>
+      <li>Historias destacadas con preguntas frecuentes sobre energía solar.</li>
+    </ul>
+
+    <p class="muted">
+      *La galería multimedia puede ampliarse con testimonios, videos educativos o cápsulas informativas según avance el
+      proyecto.
+    </p>
+  </div>
+</section>
+
+<!-- RESULTADOS ESPERADOS -->
+<section id="resultados">
+  <div class="card">
+    <div class="eyebrow">Resultados</div>
+    <h2>Resultados esperados e impacto</h2>
+    <ul>
+      <li>Reducción estimada del <strong>30–50 %</strong> en el consumo de energía proveniente de la red eléctrica.</li>
+      <li>Aumento del <strong>20–40 %</strong> en el aprovechamiento real de la energía solar generada por los paneles.</li>
+      <li>Disminución de emisiones de CO₂ asociadas al uso doméstico de energía.</li>
+      <li>Mayor alfabetización energética y conciencia ambiental en los usuarios participantes.</li>
+      <li>Contribución directa a las metas <strong>7.2</strong> y <strong>7.3</strong> del ODS 7 y vinculación con los ODS 11, 12 y 13.</li>
+    </ul>
+    <p class="muted">
+      Estos resultados podrán medirse mediante el monitoreo de kWh consumidos de la red, kWh generados por los paneles,
+      indicadores de eficiencia y estimaciones de CO₂ evitado.
+    </p>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="card">
+    <div class="eyebrow">Equipo</div>
+    <h2>Equipo del proyecto</h2>
+    <p class="muted">
+      Esta sección puede personalizarse con los nombres reales de las y los integrantes del equipo.
+    </p>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li><strong>Rol:</strong> Coordinación general del proyecto.</li>
+          <li><strong>Responsabilidades:</strong> Integración de la investigación, redacción y alineación con el ODS 7.</li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><strong>Rol:</strong> Desarrollo de la propuesta de innovación digital.</li>
+          <li><strong>Responsabilidades:</strong> Diseño del sistema IoT, arquitectura y documentación técnica.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:0.7rem;">
+      Puedes reemplazar este texto con los nombres y roles específicos de tu equipo (por ejemplo: investigación, diseño,
+      programación, comunicación, etc.).
+    </p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="card">
+    <div class="eyebrow">Contáctanos</div>
+    <h2>Contacto y participación</h2>
+    <p>
+      Para más información, contactarnos o para pedir informes, comunicarse al siguiente número:
+      <strong>722 687 1485</strong>.
+    </p>
+    <p class="muted">
+      También puedes utilizar este formulario para enviar dudas, comentarios o propuestas de colaboración relacionadas
+      con el proyecto SolarSmart Home.
+    </p>
+
+    <!-- FORMULARIO SIMPLE (OPCIONAL) -->
+    <form style="display:grid; gap:0.6rem; margin-top:0.6rem;">
+      <div>
+        <label for="nombre" style="font-size:0.8rem; color:#9ca3af;">Nombre</label>
+        <input id="nombre" type="text" placeholder="Escribe tu nombre"
+          style="width:100%; padding:0.4rem 0.5rem; border-radius:10px; border:1px solid #374151; background:#020617; color:#e5e7eb;">
+      </div>
+      <div>
+        <label for="correo" style="font-size:0.8rem; color:#9ca3af;">Correo electrónico</label>
+        <input id="correo" type="email" placeholder="tunombre@ejemplo.com"
+          style="width:100%; padding:0.4rem 0.5rem; border-radius:10px; border:1px solid #374151; background:#020617; color:#e5e7eb;">
+      </div>
+      <div>
+        <label for="mensaje" style="font-size:0.8rem; color:#9ca3af;">Mensaje</label>
+        <textarea id="mensaje" rows="3" placeholder="Escribe tu mensaje aquí"
+          style="width:100%; padding:0.4rem 0.5rem; border-radius:10px; border:1px solid #374151; background:#020617; color:#e5e7eb;"></textarea>
+      </div>
+      <button type="submit"
+        style="margin-top:0.2rem; padding:0.5rem 0.8rem; border-radius:999px; border:none; cursor:pointer; font-size:0.85rem; font-weight:600; background:linear-gradient(to right,#38bdf8,#22c55e); color:#020617; box-shadow:0 12px 30px rgba(34,197,94,0.35);">
+        Enviar mensaje
+      </button>
+    </form>
+  </div>
+</section>
+
+ <section id="conclusion">
+      <div class="conclusion-box">
+        <div class="eyebrow">Cierre del proyecto</div>
+        <h2>Conclusión general del proyecto e impacto en los ODS</h2>
+        <p>
+          La implementación de <strong>SolarSmart Home</strong> permitirá mejorar de manera significativa la eficiencia
+          energética de los hogares que utilizan paneles solares. Entre los <strong>resultados esperados y medibles</strong>
+          se encuentran una reducción aproximada del <strong>30–50 % en el consumo de energía de la red eléctrica</strong>,
+          un aumento del <strong>20–40 % en el aprovechamiento real de la energía solar</strong> y una disminución directa de
+          las emisiones de CO₂ asociadas al uso doméstico de electricidad. Estos indicadores permiten evaluar el impacto real
+          del sistema y demostrar su efectividad como herramienta de transición energética.
+        </p>
+        <p>
+          La propuesta contribuye directamente al <strong>ODS 7</strong>, al impulsar tanto la expansión de energías
+          renovables (meta 7.2) como la mejora de la eficiencia energética (meta 7.3). De forma complementaria, se vincula con
+          otros Objetivos de Desarrollo Sostenible como el <strong>ODS 11</strong> (Ciudades y comunidades sostenibles), el
+          <strong>ODS 12</strong> (Producción y consumo responsables) y el <strong>ODS 13</strong> (Acción por el clima),
+          mediante la promoción de hogares más resilientes, el uso responsable de recursos y la mitigación de emisiones.
+        </p>
+        <p>
+          Desde una perspectiva ética, el uso de esta tecnología exige un compromiso claro con la
+          <strong>transparencia, la privacidad y la responsabilidad social</strong>. SolarSmart Home integra medidas de
+          seguridad digital y principios éticos que garantizan que la información del usuario se maneje con respeto y
+          confidencialidad, evitando prácticas invasivas o excluyentes. De esta forma, la innovación tecnológica se orienta a
+          democratizar el acceso a la energía limpia y a empoderar a las personas en la gestión de su consumo energético,
+          aportando a una transición justa y sostenible hacia un futuro bajo en carbono.
+        </p>
+
+        <div class="ods-tags">
+          <span class="ods-tag main">ODS 7 · Energía asequible y no contaminante</span>
+          <span class="ods-tag">ODS 11 · Ciudades y comunidades sostenibles</span>
+          <span class="ods-tag">ODS 12 · Producción y consumo responsables</span>
+          <span class="ods-tag">ODS 13 · Acción por el clima</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Proyecto académico sobre transición hacia la energía solar en México y propuesta de innovación digital
+      <strong>SolarSmart Home</strong>, alineada con la Agenda 2030 y el ODS 7.
+    </p>
+  </footer>
+<p class="muted">
+  Este sitio web y su contenido están protegidos bajo la licencia 
+  <strong>Creative Commons Atribución–No Comercial 4.0 Internacional (CC BY–NC 4.0)</strong>.
+  Esto significa que cualquier persona puede compartir y adaptar el contenido siempre que otorgue crédito adecuado
+  a los autores y no utilice el material con fines comerciales.
+  <br><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">Leer licencia completa aquí</a>.
+</p>
+</body>
+</html>
+```
